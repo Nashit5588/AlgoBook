@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collapsible Panels</title>
+    <style>
+        .collapsible {
+            background-color: #007BFF;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            color: rgb(22, 22, 22);
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .collapsible:hover {
+            background-color: #0056b3;
+        }
+
+        .content {
+            padding: 10px;
+            display: none;
+            background-color: #f1f1f1;
+            border: 1px solid #ccc;
+        }
+
+        .img1 {
+            height: 800px;
+            width: 500px;
+        }
+
+        .img2 {
+            height: 500px;
+            width: 500px;
+        }
+
+        .img_insertion {
+            height: 800px;
+            width: 500px;
+        }
+
+        .img4 {
+            height: 900px;
+            width: 900px;
+        }
+
+        .img5 {
+            height: 900px;
+            width: 900px;
+        }
+
+        .section {
+            display: flex;
+            gap: 16px;
+        }
+        .exp_merge{
+            font-family: 'Times New Roman', Times, serif;
+            font-size: px;
+
+        }
+        .exp {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 25px;
+        }
+        .nav{
+            display: flex;
+            height: 50px;
+            width: 100%;
+            background-color: rgb(107, 111, 110);
+            justify-content: space-between;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .right{
+            margin-right: 30px;
+            font-size: larger;
+            margin-top: 10px;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: rgb(255, 255, 255);
+        }
+        .side{
+            margin-left: 30px;
+            font-size: larger;
+            margin-top: 10px;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: rgb(255, 255, 255);
+        }
+        body{
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+    <div class="side">CODE & EXP FOR SORT </div>
+    <div class="right">HOME PAGE </div>
+</div>
+    
+
+    <!-- Bubble Sort -->
+    <button class="collapsible">Bubble Sort</button>
+    <div class="content">
+        <div class="section">
+            <div><img class="img1" src="bubble_sort.png" alt="Bubble Sort"></div>
+            <div class="exp">
+                <ul>
+                    <li>Let A be an array with n elements to be sorted in ascending order</li>
+                    <li>Initially we will compare A[0] &amp; A[1] if A[0] is greater than A[1], then they will be
+                        exchanged</li>
+                    <li>After this A[1] &amp; A[2], A[2] &amp; A[3], .....A[n-2] &amp; A[n-1] will be compared</li>
+                    <li>After a set of comparision, the largest element of A will be at n-1<sup>th</sup> location. This
+                        is called a pass</li>
+                    <li>Similarly after the second pass n-1 location will get the second largest Element</li>
+                    <li>Thus after n-1 passes the given array will become sorted</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selection Sort -->
+    <button class="collapsible">Selection Sort</button>
+    <div class="content">
+        <div class="section">
+            <div class="exp">
+                <ul>
+                    <li>Let A be an array with n elements.</li>
+                    <li>Initially we assume that the entire array is unsorted.</li>
+                    <li>Now we will select the largest element of the unsorted and will be exchanged with the last
+                        element of that array.</li>
+                    <li>Array size will be reduced by 1.</li>
+                    <li>The above process will be repeated till unsorted array contains only 1 element.</li>
+
+                    <h3>Example</h3>
+                    <ul>
+                        <li>A = [ 7, 6, 4, 1, 3, 8, 2 ]<br>Index = 0 1 2 3 4 5 6</li>
+                        <li>largest = 8 = a[5]</li>
+                        <li>last = 2 = a[6]</li>
+                        <li>exchange a[5] &amp; a[6]</li>
+                        <br>
+                        <li>A = [ 7, 6, 4, 1, 3, 2, 8 ]</li>
+                        <li>largest = 7 = a[0]</li>
+                        <li>last = 2 = a[5]</li>
+                        <li>exchange a[0] &amp; a[5]</li>
+                        <br>
+                        <li>A = [ 2, 6, 4, 1, 3, 7, 8 ]</li>
+                        <li>largest = 6 = a[1]</li>
+                        <li>last = 3 = a[4]</li>
+                        <li>exchange a[1] &amp; a[4]</li>
+                        <br>
+                        <li>A = [ 2, 3, 4, 1, 6, 7, 8 ]</li>
+                        <li>largest = 4 = a[2]</li>
+                        <li>last = 1 = a[3]</li>
+                        <li>exchange a[2] &amp; a[3]</li>
+                        <br>
+                        <li>A = [ 2, 3, 1, 4, 6, 7, 8 ]</li>
+                        <li>largest = 3 = a[1]</li>
+                        <li>last = 1 = a[2]</li>
+                        <li>exchange a[1] &amp; a[2]</li>
+                        <br>
+                        <li>A = [ 2, 1, 3, 4, 6, 7, 8 ]</li>
+                        <li>largest = 2 = a[0]</li>
+                        <li>last = 1 = a[1]</li>
+                        <li>exchange a[0] &amp; a[1]</li>
+                        <li>A = [ 1, 2, 3, 4, 6, 7, 8 ] (Sorted)</li>
+                    </ul>
+
+                    <h3>Algorithm</h3>
+                    <ol>
+                        <li>Take input an array <code>a</code> with <code>n</code> elements.</li>
+                        <li>Let the sorted array size be <code>h</code>.</li>
+                        <li>Repeat steps 4, 5 till array size = 1.</li>
+                        <li>Select the largest element and exchange with the last element.</li>
+                        <li>Reduce the array size by 1.</li>
+                        <li>Display the sorted list.</li>
+                    </ol>
+                </ul>
+            </div>
+            <img class="img2" src="selection_sort.png" alt="Selection Sort">
+        </div>
+    </div>
+
+    <!-- Insertion Sort -->
+    <button class="collapsible">Insertion sort</button>
+    <div class="content">
+        <div class="section">
+            <div class="exp">
+                <h3>3) Insertion Sort</h3>
+
+                <p><b>Explanation</b></p>
+                <ul>
+                    <li>Let <tg>A</tg> be an array with <tg>N</tg> elements.</li>
+                    <li>Initially, an array with only one element is considered as sorted.</li>
+                    <li>Let us consider an array <tg>a</tg> with <tg>A[0]</tg> as the sorted array.</li>
+                    <li>Now we insert <tg>A[1]</tg> into the above sorted array, such that the array has two elements
+                        <tg>A[0]</tg> &amp; <tg>A[1]</tg> in sorted form.
+                    </li>
+                    <li>Then we insert the next element into the sorted part.</li>
+                    <li>This process will be continued till we insert the <tg>A[n-1]</tg> element.</li>
+                </ul>
+
+                <p><b>Example</b></p>
+                <p><u>Initial:</u><br>
+                    <tg>A</tg> = [ <tg>3</tg> | 2, 1, 5, 4, 6 ] <br>
+                    (The part [3] is sorted)
+                </p>
+
+                <p>→ insert <tg>A[1]</tg>
+                </p>
+                <p><b>Step 1:</b><br>
+                    <tg>A</tg> = [ 2, 3 | 1, 5, 4, 6 ] <br>
+                    (The part [2, 3] is sorted)
+                </p>
+
+                <p>→ insert <tg>A[2]</tg>
+                </p>
+                <p><b>Step 2:</b><br>
+                    <tg>A</tg> = [ 1, 2, 3 | 5, 4, 6 ] <br>
+                    (The part [1, 2, 3] is sorted)
+                </p>
+
+                <p>→ insert <tg>A[3]</tg>
+                </p>
+                <p><b>Step 3:</b><br>
+                    <tg>A</tg> = [ 1, 2, 3, 5 | 4, 6 ] <br>
+                    (The part [1, 2, 3, 5] is sorted)
+                </p>
+
+                <p>→ insert <tg>A[4]</tg>
+                </p>
+                <p><b>Step 4:</b><br>
+                    <tg>A</tg> = [ 1, 2, 3, 4, 5 | 6 ] <br>
+                    (The part [1, 2, 3, 4, 5] is sorted)
+                </p>
+
+                <p>→ insert <tg>A[5]</tg>
+                </p>
+                <p><b>Final:</b><br>
+                    <tg>A</tg> = [ 1, 2, 3, 4, 5, 6 ] <br>
+                    (Sorted)
+                </p>
+
+                <p><b>Algorithm</b></p>
+                <ol>
+                    <li>Take input of an array <tg>a</tg> with <tg>n</tg> elements.</li>
+                    <li>Let <tg>k = 1</tg>.</li>
+                    <li>Repeat steps 4 &amp; 5, <tg>n-1</tg> times.</li>
+                    <li>Insert <tg>A[k]</tg> into the sorted array portion.</li>
+                    <li>Increment <tg>k</tg> by 1.</li>
+                    <li>Display the sorted list.</li>
+                </ol>
+            </div>
+            <img class="img_insertion" src="insertion_sort.png" alt="Insertion Sort">
+        </div>
+    </div>
+
+    <!-- Quick Sort -->
+    <button class="collapsible">Quick sort</button>
+    <div class="content">
+        <div class="section">
+            <div class="exp">
+                <h3>1) Quick Sort</h3>
+
+                <h4>Explanation</h4>
+                <ul>
+                    <li>Let 'a' be an array of 'n' elements.</li>
+                    <li>It uses Hoare's partitioning technique.</li>
+                    <li>Let a[0], a[1], ..., a[n-1] be the elements of array 'a'.</li>
+                    <li>This technique is to select any one element as a pivot element. Generally, the first element of
+                        an array is considered as the pivot element.</li>
+                    <li>The aim is to find the position of the pivot such that all the elements before the pivot will be
+                        smaller than the pivot, and all the elements after the pivot are greater than the pivot.</li>
+                    <li>Again, the same process is applied to the left subarray and the right subarray.</li>
+                    <li>This recursive process is known as Quick Sort.</li>
+                </ul>
+
+                <h4>Partition Algorithm</h4>
+                <pre>
+Set down = 0, up = n-1
+pivot = a[0]
+while (down &lt; up)
+    while (a[down] &lt;= pivot &amp;&amp; down &lt; up)
+        down = down + 1
+    while (a[up] &gt; pivot)
+        up = up - 1
+    if (down &lt; up)
+        swap(a[down], a[up])
+swap(a[0], a[up]) -&gt; up is the final position of the pivot
+        </pre>
+
+                <h4>Example</h4>
+                <pre>
+a = [6, 4, 1, 3, 2, 5]
+pivot = 6, down = 0, up = 5
+
+After first scan: down = 1, up = 4
+a = [6, 4, 1, 3, 2, 5]
+
+Swap 4 and 2:
+a = [6, 2, 1, 3, 4, 5]
+
+Next scan -&gt; pointers cross (down=3, up=2), loop terminates.
+
+Swap pivot 6 with a[up]:
+a = [1, 2, 6, 3, 4, 5]
+        </pre>
+
+                <p>The array is now partitioned.</p>
+                <p>Left Subarray: [1, 2]</p>
+                <p>Pivot: 6</p>
+                <p>Right Subarray: [3, 4, 5]</p>
+
+                <h4>Quick Sort Algorithm</h4>
+                <ul>
+                    <li>Partition the array to find the pivot's correct position.</li>
+                    <li>Invoke quicksort for the left subarray.</li>
+                    <li>Invoke quicksort for the right subarray.</li>
+                </ul>
+
+                <h4>Recursive Quick Sort</h4>
+                <pre><code>
+void quicksort(int a[], int lb, int ub)
+{
+    int j;
+    if (lb < ub)
+    {
+        j = partition(a, lb, ub);
+        quicksort(a, lb, j-1);
+        quicksort(a, j+1, ub);
+    }
+}
+        </code></pre>
+            </div>
+            <img class="img4" src="Quick_sort.png" alt="Quick Sort">
+        </div>
+    </div> <!-- ✅ FIX: Close Quick sort .content properly -->
+
+    <!-- Merge Sort -->
+    <button class="collapsible">Merge sort</button>
+    <div class="content">
+        <div class="section">
+            <div class="exp_merge">
+                <h3>Merge Sort</h3>
+
+                <h4>Explanation </h4>
+                <p>Merge sort is a classic sorting algorithm that uses a "divide and conquer" strategy. Here's how it
+                    works:</p>
+                <ul>
+                    <li><b>Divide:</b> First, we divide the unsorted array into two equal (or nearly equal) parts.</li>
+                    <li><b>Conquer:</b> These two sub-arrays are then further divided into more sub-arrays until each
+                        one contains only a single element. An array with just one element is considered inherently
+                        sorted.</li>
+                    <li><b>Merge:</b> Now, we merge the consecutive single-element arrays back together. We start by
+                        merging pairs to create sorted lists of size 2, then merge those to create sorted lists of size
+                        4, and so on. This process continues until the entire array is merged back into a single, sorted
+                        list. The key is that during each merge step, the elements are combined in a sorted manner.</li>
+                </ul>
+
+                <h4>Example</h4>
+                <p>This example shows the divide and merge phases for the array
+                    <code>[70, 20, 30, 40, 10, 50, 60]</code>.</p>
+
+                <h5>Phase 1: Dividing the Array</h5>
+                <pre>
+                  [70, 20, 30, 40, 10, 50, 60]
+                         /               \
+            [70, 20, 30, 40]             [10, 50, 60]
+              /          \                 /        \
+        [70, 20]      [30, 40]           [10, 50]    [60]
+         /    \        /    \             /    \
+      [70]  [20]    [30]  [40]         [10]  [50]
+        </pre>
+
+                <h5>Phase 2: Merging and Sorting</h5>
+                <pre>
+      [20, 70]      [30, 40]           [10, 50]    [60]
+         \          /                 \        /
+            [20, 30, 40, 70]             [10, 50, 60]
+                         \               /
+                  [10, 20, 30, 40, 50, 60, 70]
+        </pre>
+
+                <h4>Flowchart of Merge Sort Algorithm</h4>
+                <p>This flowchart visualizes the recursive logic of the algorithm.</p>
+                <pre><code class="language-mermaid">
+graph TD
+    A[Start] --> B{Get array A};
+    B --> C{Is the number of elements > 1?};
+    C -- No --> D[The array is already sorted. Return it.];
+    D --> J[End];
+    C -- Yes --> E[Find the middle index and divide the array into Left and Right halves];
+    E --> F[Apply Merge Sort to the Left half];
+    F --> G[Apply Merge Sort to the Right half];
+    G --> H[Merge the two sorted halves back into a single, sorted array];
+    H --> I[Return the final sorted array];
+    I --> J;
+        </code></pre>
+            </div>
+            <img class="img5" src="Merge_sort.png" alt="Merge Sort">
+        </div>
+    </div> <!-- ✅ FIX: Close Merge sort .content properly -->
+
+    <!-- JS -->
+    <script>
+        const coll = document.getElementsByClassName("collapsible");
+        for (let i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function () {
+                this.classList.toggle("active");
+                const content = this.nextElementSibling;
+                content.style.display = (content.style.display === "block") ? "none" : "block";
+            });
+        }
+    </script>
+
+</body>
+
+</html>
